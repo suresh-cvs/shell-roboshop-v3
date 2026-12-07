@@ -8,6 +8,9 @@ G="\e[32m"
 Y="\e[33m"
 N="\e[0m"
 
+timestamp(){
+    date "+%F %T"
+}
 
 checkroot(){
 if [ $user_id -ne 0 ]; then
@@ -22,15 +25,11 @@ echo "$(timestamp) [INFO] ====Script started execution====" | tee -a $logs_file
 
 validate(){
     if [ $1 -ne 0 ]; then
-    echo -e "${2}..${R}FAILED${N}" | tee -a $logs_file
+    echo -e "$(timestamp) [ERROR] ${2}..${R}FAILED${N}" | tee -a $logs_file
     exit 1
     else
-    echo -e "${2}..${G}SUCCESS${N}" | tee -a $logs_file
+    echo -e "$(timestamp) [INFO] ${2}..${G}SUCCESS${N}" | tee -a $logs_file
     fi
-}
-
-timestamp(){
-    date "+%F %T"
 }
 
 totaltime(){
