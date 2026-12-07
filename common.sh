@@ -8,9 +8,6 @@ G="\e[32m"
 Y="\e[33m"
 N="\e[0m"
 
-timestamp(){
-    date "+%F %T"
-}
 
 checkroot(){
 if [ $user_id -ne 0 ]; then
@@ -30,6 +27,10 @@ validate(){
     else
     echo -e "${2}..${G}SUCCESS${N}" | tee -a $logs_file
     fi
+}
+
+timestamp(){
+    date "+%F %T"
 }
 
 totaltime(){
