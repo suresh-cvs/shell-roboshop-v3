@@ -1,5 +1,5 @@
 source ./common.sh
-
+echo "$domain_name"
 checkroot
 
 dnf module disable nodejs -y &>> $logs_file
@@ -47,7 +47,7 @@ validate $? "Installing MongoDB Shell"
 product_count=$(mongosh --host "mongodb.$domain_name" --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()' 2>> $logs_file)
 validate $? "Connecting to MongoDB"
 
-echo "$domain_name"
+
 
 if [ "$product_count" -eq 0 ]; then
 mongosh --host "mongodb.$domain.name" </app/db/master-data.js &>> $logs_file
