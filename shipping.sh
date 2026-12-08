@@ -94,3 +94,4 @@ systemctl restart shipping
 validate $? "Starting/Restarting shipping service"
 
 echo "$(timestamp) [INFO] Script Completed execution" | tee -a $logs_file
+echo "$(timestamp) [INFO] Script Completed execution" | tee -a $logs_file
