@@ -1,6 +1,6 @@
 source ./common.sh
 
-rootcheck
+checkroot
 
 dnf module disable nodejs -y &>> $logs_file
 dnf module enable nodejs:24 -y &>> $logs_file
