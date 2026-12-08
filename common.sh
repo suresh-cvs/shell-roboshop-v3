@@ -35,6 +35,54 @@ validate(){
     fi
 }
 
+nodejs_setup(){
+dnf module disable nodejs -y &>> $logs_file
+dnf module enable nodejs:24 -y &>> $logs_file
+dnf install nodejs -y &>> $logs_file
+validate $? "Installing NodeJS Version $(node -v)"
+
+npm install &>> $logs_file
+validate $? "Installing NodeJS dependencies"
+}
+
+app_setup(){
+id roboshop &>> $logs_file
+if [ $? -ne 0 ]; then
+useradd --system --home /app --shell /sbin/nologin --comment "roboshop system user" roboshop
+validate $? "Creating Roboshop system user"
+else
+echo -e "System User roboshop already exists..${Y}SKIPPING${N}"
+fi
+
+rm -rf /app
+validate $? "Removing existing app directory"
+
+mkdir  -p /app
+validate $? "Creating app directory"
+
+curl -L -o "/tmp/$app_name.zip" "https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/$app_name-v4.zip" &>> $logs_file
+validate $? "Downloading $app_name zip file"
+
+cd /app
+unzip "/tmp/$app_name.zip" &>> $logs_file
+validate $? "Extracting $app_name zip file"
+}
+
+systemd_setup(){
+    sed -i "s/DOMAIN_NAME/$domain_name/g" "$script_dir/$app_name.service"
+cp "$script_dir/$app_name.service" /etc/systemd/system/$app_name.service
+
+systemctl daemon-reload &>> $logs_file
+systemctl enable $app_name &>> $logs_file
+systemctl start $app_name &>> $logs_file
+validate $? "Enable and Starting $app_name service"
+}
+
+restart(){
+systemctl restart $app_name
+validate $? "Restarting $app_name service"
+}
+
 totaltime(){
 echo "====Script started execution at $(timestamp)" | tee -a $logs_file
 echo "$(timestamp) [INFO] Script Completed execution" | tee -a $logs_file
